@@ -5,45 +5,51 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WPF_C_"
         mc:Ignorable="d"
-        Title="Калькулятор" Height="605" Width="350">
+        Title="Main" Height="605" Width="350">
     <Grid>
-        <StackPanel>
-            <TextBlock Name="mathExpressionTextBlock" FontSize="40" Height="233"/>
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-
-                <Button Grid.Column="0" Grid.Row="0" Content="7" FontSize="45" Click="Button_Click_1"/>
-                <Button Grid.Column="1" Grid.Row="0" Content="8" FontSize="45" Click="Button_Click_2"/>
-                <Button Grid.Column="2" Grid.Row="0" Content="9" FontSize="45" Click="Button_Click_3"/>
-                <Button Grid.Column="3" Grid.Row="0" Content="/" FontSize="45" Click="Button_Click_4"/>
-
-                <Button Grid.Column="0" Grid.Row="1" Content="4" FontSize="45" Click="Button_Click_5"/>
-                <Button Grid.Column="1" Grid.Row="1" Content="5" FontSize="45" Click="Button_Click_6"/>
-                <Button Grid.Column="2" Grid.Row="1" Content="6" FontSize="45" Click="Button_Click_7"/>
-                <Button Grid.Column="3" Grid.Row="1" Content="*" FontSize="45" Click="Button_Click_8"/>
-
-                <Button Grid.Column="0" Grid.Row="2" Content="1" FontSize="45" Click="Button_Click_9"/>
-                <Button Grid.Column="1" Grid.Row="2" Content="2" FontSize="45" Click="Button_Click_10"/>
-                <Button Grid.Column="2" Grid.Row="2" Content="3" FontSize="45" Click="Button_Click_11"/>
-                <Button Grid.Column="3" Grid.Row="2" Content="-" FontSize="45" Click="Button_Click_12"/>
-
-                <Button Grid.Column="0" Grid.Row="3" Content="" FontSize="45"/>
-                <Button Grid.Column="1" Grid.Row="3" Content="0" FontSize="45" Click="Button_Click_13"/>
-                <Button Grid.Column="2" Grid.Row="3" Content="=" FontSize="45" Click="Button_Click_14"/>
-                <Button Grid.Column="3" Grid.Row="3" Content="+" FontSize="45" Click="Button_Click_15"/>
-            </Grid>
-            <TextBlock Name ="Answer" FontSize="40" Height="100"/>
+        <StackPanel Orientation="Vertical">
+            <TextBlock Text="Год начала 2ой мировой войны: " FontSize="16"/>
+            <StackPanel Orientation="Horizontal">
+                <RadioButton GroupName="First" Name = "FirstCorrect"  Content="1939" Width="100" Height="20"
+                             FontSize="16"/>
+                <RadioButton GroupName="First" Content="1941" Width="100" Height="20" FontSize="16"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <RadioButton GroupName="First" Content="1945" Width="100" Height="20" FontSize="16"/>
+                <RadioButton GroupName="First" Content="1938" Width="100" Height="20" FontSize="16"/>
+            </StackPanel>
+            
+            <TextBlock Text="На какой город сбросили атомную бомбу &quot;малыш&quot; американцы в 1945:" FontSize="16" TextWrapping="Wrap"/>
+            <StackPanel Orientation="Horizontal">
+                <RadioButton GroupName="Second" Content="Нагасаки" Width="100" Height="20" FontSize="16"/>
+                <RadioButton GroupName="Second" Content="Берлин" Width="100" Height="20" FontSize="16"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <RadioButton GroupName="Second" Name="SecondCorrect" Content="Хиросима" Width="100" Height="20" FontSize="16"/>
+                <RadioButton GroupName="Second" Content="Рим" Width="100" Height="20" FontSize="16"/>
+            </StackPanel>
+            
+            <TextBlock Text="Кто дал гарантии о независимости и безопасности Польше 1939 году:" FontSize="16" TextWrapping="Wrap"/>
+            <StackPanel Orientation="Horizontal">
+                <CheckBox Name="ThirdFirst" Content="СССР" FontSize="16" Width="100" Height="20"/>
+                <CheckBox Name="ThirdSecond" Content="Великобритания" FontSize="16" Width="100" Height="20"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <CheckBox Name="ThirdThird" Content="Франция" FontSize="16" Width="100" Height="20"/>
+                <CheckBox Name="ThirdFourth" Content="США" FontSize="16" Width="100" Height="20"/>
+            </StackPanel>
+            
+            <TextBlock Text="Против какой страны и китайской клики была создана коалиция &quot;Второй объеиненный фронт&quot;:" TextWrapping="Wrap" FontSize="16"/>
+            <StackPanel Orientation="Horizontal">
+                <CheckBox Name="FourthFirst" Content="Шаньсийская клика" FontSize="16" Width="190" Height="20"/>
+                <CheckBox Name="FourtnSecond" Content="Япония" FontSize="16" Width="100" Height="20"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <CheckBox Name="FourthThird" Content="Клика Ма" FontSize="16" Width="100" Height="20"/>
+                <CheckBox Name="FourthFourth" Content="Фэнтяньская клика" FontSize="16" Width="180" Height="20"/>
+            </StackPanel>
+            <Button Content="Проверить" Click="CheckAnswer" Height="30"/>
+            <TextBlock Name="OutputPoints" FontSize="16" TextWrapping="Wrap"/>
         </StackPanel>
     </Grid>
 </Window>
