@@ -1,22 +1,24 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Collections.Generic;
-using System.Linq;
+using System.Windows.Input;
 namespace WPF_C_
 {
     public partial class MainWindow : Window
     {
-        private string category;
+        private int _index = 0;
         private ObservableCollection<Game> games;
+        private ObservableCollection<string> _genre = new ObservableCollection<string> { "Slasher", "Action adventure", "Action RPG" };
         public MainWindow()
         {
             InitializeComponent();
-            countriesComboBox.ItemsSource = new List<string> {"Название","Компания", "Жанр", "Цена"};
+            countriesComboBox.ItemsSource = _genre;
             games = new ObservableCollection<Game>();
             
 
@@ -31,7 +33,7 @@ namespace WPF_C_
             var game2 = new Game 
             {
                 Name = "Grand Theft Auto 6",
-                Company = "Rockstar Games",
+                Company = "17999",
                 Genre = "Action adventure",
                 price = "48000 ₸"
             };
@@ -53,65 +55,138 @@ namespace WPF_C_
         {
             if (sender is ComboBox comboBox) 
             {
-                category = comboBox.SelectedItem as string;
+                string genre = comboBox.SelectedItem as string;
+                var sortingGenre = games.Where(g => g.Genre.ToLower() == genre.ToLower());
+                ListBoxProducts.ItemsSource = sortingGenre;
             }
         }
-        private void Button_Search(object sender, RoutedEventArgs e)
+
+        private void DinamicSearch(object sender, TextChangedEventArgs e) 
+        {
+            if (sender is TextBox textBox) 
+            {
+                var dinamicList = games.Where(g => g.Name.ToLower().Contains(textBox.Text.ToLower()));
+                var dinamicList1 = dinamicList.Union(games.Where(g => g.Company.ToLower().Contains(textBox.Text.ToLower())));
+                var dinamicList2 = dinamicList1.Union(games.Where(g => g.price[0..g.price.IndexOf(' ')].Contains(textBox.Text)));
+                ListBoxProducts.ItemsSource = dinamicList2;
+            }
+        }
+
+        private void DeleteGame(object sender, RoutedEventArgs e) 
+        {
+            if (sender is Button btn && btn.DataContext is Game item) 
+            {
+                games.Remove(item);
+            }
+        }
+
+        private void NewGame(object sender, RoutedEventArgs e) 
+        {
+            if (sender is Button)
+            {
+                Game newGame = new Game();
+                if (NewName.Text != null && NewName.Text.Replace(" ","") != "")
+                {
+                    newGame.Name = NewName.Text;
+                }
+                else 
+                {
+                    return;
+                }
+                if (NewCompany.Text != null && NewCompany.Text.Replace(" ", "") != "")
+                {
+                    newGame.Company = NewCompany.Text;
+                }
+                else
+                {
+                    return;
+                }
+                if (NewGenre.Text != null && NewGenre.Text.Replace(" ", "") != "")
+                {
+                    newGame.Genre = NewGenre.Text;
+                    if (countriesComboBox.Items.Cast<string>().ToList().Where(g => g == NewGenre.Text).Count() == 0)
+                    {
+                        _genre.Add(NewGenre.Text);
+                    }
+                }
+                else
+                {
+                    return;
+                }
+                if (NewPrice.Text.IndexOf(' ') >= 0 && !string.IsNullOrEmpty(NewPrice.Text[0..NewPrice.Text.IndexOf(' ')]) && NewPrice.Text[0..NewPrice.Text.IndexOf(' ')].All(char.IsDigit) && NewPrice.Text.Replace(" ", "") != "")
+                {
+                    newGame.price = NewPrice.Text;
+                }
+                else
+                {
+                    return;
+                }
+
+                games.Add(newGame);
+            }
+
+        }
+
+        private void ListBoxItem_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (sender is ListBoxItem item && item.DataContext is Game data)
+            {
+                ModifiedName.Text = data.Name;
+                ModifiedCompany.Text = data.Company;
+                ModifiedGenre.Text = data.Genre;
+                ModifiedPrice.Text = data.price;
+                _index = games.IndexOf(data);
+            }
+        }
+
+        private void ModifiedGame(object sender, RoutedEventArgs e) 
         {
             if (sender is Button) 
             {
-                string search = TextBoxSerchString.Text.ToLower();
-                switch (category)
+                Game newGame = new Game();
+                if (ModifiedName.Text != null && ModifiedName.Text.Replace(" ", "") != "")
                 {
-                    case "Название":
-                        var searchNames = games.Where(g => g.Name.ToLower() == search);
-                        if (searchNames.Count() > 0)
-                        {
-                            ListBoxProducts.ItemsSource = searchNames;
-                        }
-                        else 
-                        {
-                            ListBoxProducts.ItemsSource = games;
-                        }
-                        break;
-                    case "Компания":
-                        var searchCompany = games.Where(g => g.Company.ToLower() == search);
-                        if (searchCompany.Count() > 0)
-                        {
-                            ListBoxProducts.ItemsSource = searchCompany;
-                        }
-                        else 
-                        {
-                            ListBoxProducts.ItemsSource = games;
-                        }
-                        break;
-
-                    case "Жанр":
-                        var searchGenre = games.Where(g => g.Genre.ToLower() == search);
-                        if (searchGenre.Count() > 0)
-                        {
-                            ListBoxProducts.ItemsSource = searchGenre;
-                        }
-                        else 
-                        {
-                            ListBoxProducts.ItemsSource = games;
-                        }
-                        break;
-                    case "Цена":
-                        var searchPrice = games.Where(g => g.price[0..g.price.IndexOf(' ')] == search);
-                        if (searchPrice.Count() > 0)
-                        {
-                            ListBoxProducts.ItemsSource = searchPrice;
-                        }
-                        else 
-                        {
-                            ListBoxProducts.ItemsSource = games;
-                        }
-                        break;
+                    newGame.Name = ModifiedName.Text;
                 }
+                else
+                {
+                    return;
+                }
+                if (ModifiedCompany.Text != null && ModifiedCompany.Text.Replace(" ", "") != "")
+                {
+                    newGame.Company = ModifiedCompany.Text;
+                }
+                else
+                {
+                    return;
+                }
+                if (ModifiedGenre.Text != null && ModifiedGenre.Text.Replace(" ", "") != "")
+                {
+                    newGame.Genre = ModifiedGenre.Text;
+                    if (countriesComboBox.Items.Cast<string>().ToList().Where(g => g == ModifiedGenre.Text).Count() == 0)
+                    {
+                        _genre.Add(ModifiedGenre.Text);
+                    }
+                    if (countriesComboBox.Items.Cast<string>().ToList().Where(g => g == games[_index].Genre).Count() == 1)
+                    {
+                        _genre.Remove(games[_index].Genre);
+                    }
+                }
+                else
+                {
+                    return;
+                }
+                if (ModifiedPrice.Text.IndexOf(' ') >= 0 && !string.IsNullOrEmpty(ModifiedPrice.Text[0..ModifiedPrice.Text.IndexOf(' ')]) && ModifiedPrice.Text[0..ModifiedPrice.Text.IndexOf(' ')].All(char.IsDigit) && ModifiedPrice.Text.Replace(" ", "") != "")
+                {
+                    newGame.price = ModifiedPrice.Text;
+                }
+                else
+                {
+                    return;
+                }
+
+                games[_index] = newGame;
             }
         }
-
-        
     }
 }

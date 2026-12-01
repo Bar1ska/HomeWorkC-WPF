@@ -5,20 +5,26 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WPF_C_"
         mc:Ignorable="d"
-        Title="Main" SizeToContent="Width" Height="400">
+        Title="Main" SizeToContent="WidthAndHeight">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="30"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="200"/>
+            <RowDefinition Height="200"/>
         </Grid.RowDefinitions>
-        <StackPanel Orientation="Horizontal">
+        <StackPanel Orientation="Horizontal" Grid.Row="0">
             <Label Content="Поиск"/>
-            <TextBox Name="TextBoxSerchString" Width="400"/>
+            <TextBox Name="TextBoxSerchString" TextChanged="DinamicSearch" Width="400" />
             <ComboBox Name="countriesComboBox" SelectionChanged="countriesComboBox_SelectionChanged" Height="30" Width="150" />
-            <Button Content="Поиск.." Click="Button_Search"/>
         </StackPanel>
 
         <ListBox Name="ListBoxProducts" Grid.Row="1">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <EventSetter Event="MouseDoubleClick" Handler="ListBoxItem_MouseDoubleClick" />
+                </Style>
+            </ListBox.ItemContainerStyle>
+            
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <StackPanel>
@@ -26,9 +32,91 @@
                         <TextBlock Text="{Binding Company}"/>
                         <TextBlock Text="{Binding Genre}"/>
                         <TextBlock Text="{Binding price}"/>
+                        <Button Content="Удалить" Click="DeleteGame"/>
                     </StackPanel>
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
+        <Grid Grid.Row ="2">
+            <Grid.ColumnDefinitions >
+                <ColumnDefinition Width = "1*"/>
+                <ColumnDefinition Width = "1*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Vertical">
+                <TextBlock Text="Новая игра:" FontSize="16" HorizontalAlignment="Center"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Название: " FontSize="16" Grid.Column="0"/>
+                    <TextBox Name="NewName" Grid.Column="1"/>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Компания: " FontSize="16" Grid.Column="0"/>
+                    <TextBox Name="NewCompany" Grid.Column="1"/>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Жанр: " FontSize="16" Grid.Column="0"/>
+                    <TextBox Name="NewGenre" Grid.Column="1"/>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Цена: " FontSize="16" Grid.Column="0"/>
+                    <TextBox Name="NewPrice" Grid.Column="1"/>
+                </Grid>
+                <Button Content="Создать" Click="NewGame"/>
+            </StackPanel>
+            
+            <StackPanel Grid.Column="1" Orientation="Vertical">
+                <TextBlock Text="Игра:" FontSize="16" HorizontalAlignment="Center"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Название: " FontSize="16" Grid.Column="0"/>
+                    <TextBox Name="ModifiedName" Grid.Column="1"/>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Компания: " FontSize="16" Grid.Column="0"/>
+                    <TextBox Name="ModifiedCompany" Grid.Column="1"/>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Жанр: " FontSize="16" Grid.Column="0"/>
+                    <TextBox Name="ModifiedGenre" Grid.Column="1"/>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Цена: " FontSize="16" Grid.Column="0"/>
+                    <TextBox Name="ModifiedPrice" Grid.Column="1"/>
+                </Grid>
+                <Button Content="Изменить" Click="ModifiedGame"/>
+            </StackPanel>
+        </Grid>
+
     </Grid>
 </Window>
