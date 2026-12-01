@@ -5,141 +5,104 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WPF_C_"
         mc:Ignorable="d"
-        Title="Main" SizeToContent="WidthAndHeight">
+        Title="Main" Width="800" Height="500">
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="250"/>
-            <RowDefinition Height="200"/>
-        </Grid.RowDefinitions>
-        <StackPanel Orientation="Horizontal" Grid.Row="0">
-            <Label Content="Поиск"/>
-            <TextBox Name="TextBoxSerchString" TextChanged="DinamicSearch" Width="400" />
-            <ComboBox Name="countriesComboBox" SelectionChanged="countriesComboBox_SelectionChanged" Height="30" Width="150" />
-        </StackPanel>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="300"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <DataGrid IsReadOnly="True"
+            CanUserAddRows="False"
+            CanUserDeleteRows="False"
+            CanUserReorderColumns="False"
+            Name="DataGridPets" 
+            AutoGenerateColumns="False" 
+            Grid.Row="0" >
 
-        <ListBox Name="ListBoxProducts" Grid.Row="1">
-            <ListBox.ItemContainerStyle>
-                <Style TargetType="ListBoxItem">
-                    <EventSetter Event="MouseDoubleClick" Handler="ListBoxItem_MouseDoubleClick" />
-                </Style>
-            </ListBox.ItemContainerStyle>
-            
-            <ListBox.ItemTemplate>
-                <DataTemplate>
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <EventSetter Event="MouseDoubleClick" Handler="DataGridRow_MouseDoubleClick" />
+                    </Style>
+                </DataGrid.RowStyle>
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Имя" Binding="{Binding Name}" Width="90"  />
+                    <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="80" />
+                    <DataGridTextColumn Header="Возраст" Binding="{Binding Age}" Width="50" />
+                    <DataGridTemplateColumn Header="Действие">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Удалить" Click="DeleteButton_Click" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Новый питомец:" FontSize="16" HorizontalAlignment="Center"/>
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0">
-                            <TextBlock Text="{Binding Name}"/>
-                            <TextBlock Text="{Binding Company}"/>
-                            <TextBlock Text="{Binding Genre}"/>
-                            <TextBlock Text="{Binding price}"/>
-                            <Button Content="Удалить" Click="DeleteGame"/>
-                        </StackPanel>
-                        <Image Source="{Binding URL}" Grid.Column="1" Width="150" Height="150"/>
+                        <TextBlock Text="Имя: " FontSize="16" Grid.Column="0"/>
+                        <TextBox Name="NewName" Grid.Column="1"/>
                     </Grid>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-        <Grid Grid.Row ="2">
-            <Grid.ColumnDefinitions >
-                <ColumnDefinition Width = "1*"/>
-                <ColumnDefinition Width = "1*"/>
-            </Grid.ColumnDefinitions>
-
-            <StackPanel Grid.Column="0" Orientation="Vertical">
-                <TextBlock Text="Новая игра:" FontSize="16" HorizontalAlignment="Center"/>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Text="Название: " FontSize="16" Grid.Column="0"/>
-                    <TextBox Name="NewName" Grid.Column="1"/>
-                </Grid>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Text="Компания: " FontSize="16" Grid.Column="0"/>
-                    <TextBox Name="NewCompany" Grid.Column="1"/>
-                </Grid>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Text="Жанр: " FontSize="16" Grid.Column="0"/>
-                    <TextBox Name="NewGenre" Grid.Column="1"/>
-                </Grid>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Text="Цена: " FontSize="16" Grid.Column="0"/>
-                    <TextBox Name="NewPrice" Grid.Column="1"/>
-                </Grid>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Text="URL фото: " FontSize="16" Grid.Column="0"/>
-                    <TextBox Name="NewURL" Grid.Column="1"/>
-                </Grid>
-                <Button Content="Создать" Click="NewGame"/>
-            </StackPanel>
-            
-            <StackPanel Grid.Column="1" Orientation="Vertical">
-                <TextBlock Text="Игра:" FontSize="16" HorizontalAlignment="Center"/>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Text="Название: " FontSize="16" Grid.Column="0"/>
-                    <TextBox Name="ModifiedName" Grid.Column="1"/>
-                </Grid>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Text="Компания: " FontSize="16" Grid.Column="0"/>
-                    <TextBox Name="ModifiedCompany" Grid.Column="1"/>
-                </Grid>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Text="Жанр: " FontSize="16" Grid.Column="0"/>
-                    <TextBox Name="ModifiedGenre" Grid.Column="1"/>
-                </Grid>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Text="Цена: " FontSize="16" Grid.Column="0"/>
-                    <TextBox Name="ModifiedPrice" Grid.Column="1"/>
-                </Grid>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Text="URL фото: " FontSize="16" Grid.Column="0"/>
-                    <TextBox Name="ModifiedURL" Grid.Column="1"/>
-                </Grid>
-                <Button Content="Изменить" Click="ModifiedGame"/>
-            </StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Описание: " FontSize="16" Grid.Column="0"/>
+                        <TextBox Name="NewDescription" Grid.Column="1"/>
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Возраст: " FontSize="16" Grid.Column="0"/>
+                        <TextBox Name="NewAge" Grid.Column="1"/>
+                    </Grid>
+                    <Button Content="Добавить" Click="NewPet"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Питомец:" FontSize="16" HorizontalAlignment="Center"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Имя: " FontSize="16" Grid.Column="0"/>
+                        <TextBox Name="ModifiedName" Grid.Column="1"/>
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Описание: " FontSize="16" Grid.Column="0"/>
+                        <TextBox Name="ModifiedDescription" Grid.Column="1"/>
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Возраст: " FontSize="16" Grid.Column="0"/>
+                        <TextBox Name="ModifiedAge" Grid.Column="1"/>
+                    </Grid>
+                    <Button Content="Изменить" Click="ModifiedPet"/>
+                </StackPanel>
+            </Grid>
         </Grid>
-
     </Grid>
+
 </Window>
