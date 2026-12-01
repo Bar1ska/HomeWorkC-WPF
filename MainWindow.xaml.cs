@@ -27,15 +27,17 @@ namespace WPF_C_
                 Name = "Devil May Cry 5",
                 Company = "Capcom",
                 Genre = "Slasher",
-                price = "14549 ₸"
+                price = "14549 ₸",
+                URL = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWLktA7smNdjE1MTITHHcdA1i3Tr-sMsS_nRts5nAguLO_I3OofsVFYmuv&s=10"
             };
 
-            var game2 = new Game 
+            var game2 = new Game
             {
                 Name = "Grand Theft Auto 6",
                 Company = "17999",
                 Genre = "Action adventure",
-                price = "48000 ₸"
+                price = "48000 ₸",
+                URL = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTj4y11gm0ObUJp8B_Ejpp7INqLHv73dhJPZIHhR4Bzrg&s"
             };
 
             var game3 = new Game 
@@ -43,7 +45,8 @@ namespace WPF_C_
                 Name = "Cyberpunk 2077",
                 Company = "CD Projekt RED",
                 Genre = "Action RPG",
-                price = "17999 ₸"
+                price = "17999 ₸",
+                URL = "https://www.cyberpunk.net/build/images/social-thumbnail-en-ddcf4d23.jpg"
             };
 
             games.Add(game1);
@@ -121,6 +124,14 @@ namespace WPF_C_
                 {
                     return;
                 }
+                if (NewURL.Text != null && NewURL.Text.Replace(" ", "") != "")
+                {
+                    newGame.URL = NewURL.Text;
+                }
+                else 
+                { 
+                    return; 
+                }
 
                 games.Add(newGame);
             }
@@ -135,6 +146,7 @@ namespace WPF_C_
                 ModifiedCompany.Text = data.Company;
                 ModifiedGenre.Text = data.Genre;
                 ModifiedPrice.Text = data.price;
+                ModifiedURL.Text = data.URL;
                 _index = games.IndexOf(data);
             }
         }
@@ -179,6 +191,14 @@ namespace WPF_C_
                 if (ModifiedPrice.Text.IndexOf(' ') >= 0 && !string.IsNullOrEmpty(ModifiedPrice.Text[0..ModifiedPrice.Text.IndexOf(' ')]) && ModifiedPrice.Text[0..ModifiedPrice.Text.IndexOf(' ')].All(char.IsDigit) && ModifiedPrice.Text.Replace(" ", "") != "")
                 {
                     newGame.price = ModifiedPrice.Text;
+                }
+                else
+                {
+                    return;
+                }
+                if (ModifiedURL.Text != null && ModifiedURL.Text.Replace(" ", "") != "")
+                {
+                    newGame.URL = ModifiedURL.Text;
                 }
                 else
                 {

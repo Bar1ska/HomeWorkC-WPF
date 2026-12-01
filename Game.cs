@@ -12,5 +12,7 @@ namespace WPF_C_
         public string Genre { get; set; }
         public string price { get; set; }
 
+        public string URL { get; set; }
+
     }
 }

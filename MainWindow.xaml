@@ -9,7 +9,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="30"/>
-            <RowDefinition Height="200"/>
+            <RowDefinition Height="250"/>
             <RowDefinition Height="200"/>
         </Grid.RowDefinitions>
         <StackPanel Orientation="Horizontal" Grid.Row="0">
@@ -27,13 +27,20 @@
             
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <StackPanel>
-                        <TextBlock Text="{Binding Name}"/>
-                        <TextBlock Text="{Binding Company}"/>
-                        <TextBlock Text="{Binding Genre}"/>
-                        <TextBlock Text="{Binding price}"/>
-                        <Button Content="Удалить" Click="DeleteGame"/>
-                    </StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{Binding Name}"/>
+                            <TextBlock Text="{Binding Company}"/>
+                            <TextBlock Text="{Binding Genre}"/>
+                            <TextBlock Text="{Binding price}"/>
+                            <Button Content="Удалить" Click="DeleteGame"/>
+                        </StackPanel>
+                        <Image Source="{Binding URL}" Grid.Column="1" Width="150" Height="150"/>
+                    </Grid>
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
@@ -77,6 +84,14 @@
                     <TextBlock Text="Цена: " FontSize="16" Grid.Column="0"/>
                     <TextBox Name="NewPrice" Grid.Column="1"/>
                 </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="URL фото: " FontSize="16" Grid.Column="0"/>
+                    <TextBox Name="NewURL" Grid.Column="1"/>
+                </Grid>
                 <Button Content="Создать" Click="NewGame"/>
             </StackPanel>
             
@@ -113,6 +128,14 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock Text="Цена: " FontSize="16" Grid.Column="0"/>
                     <TextBox Name="ModifiedPrice" Grid.Column="1"/>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="URL фото: " FontSize="16" Grid.Column="0"/>
+                    <TextBox Name="ModifiedURL" Grid.Column="1"/>
                 </Grid>
                 <Button Content="Изменить" Click="ModifiedGame"/>
             </StackPanel>
